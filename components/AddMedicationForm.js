@@ -114,28 +114,12 @@ export default function AddMedicationForm({ profile }) {
                     </div>
 
                     <div className="flex items-center gap-3 sm:gap-6 self-end sm:self-auto">
-                        <div className="relative w-40 sm:w-64 hidden md:block">
-                            <span className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
-                                <Search className="w-4 h-4" />
-                            </span>
-                            <input
-                                type="text"
-                                placeholder="Rechercher..."
-                                className="w-full pl-9 pr-4 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-teal-500 transition-colors"
-                            />
-                        </div>
-
-                        <button className="relative text-slate-400 hover:text-slate-600">
-                            <Bell className="w-6 h-6" />
-                            <span className="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full"></span>
-                        </button>
 
                         <div className="flex items-center gap-3 sm:border-l border-slate-200 sm:pl-6">
                             <div className="text-right hidden sm:block">
                                 <div className="text-sm font-semibold text-slate-800 leading-none">
                                     {profile ? `${profile.prenom} ${profile.nom}` : 'Utilisateur'}
                                 </div>
-                                <span className="text-[10px] font-bold text-slate-400 tracking-wider uppercase">Patient</span>
                             </div>
                             <div className="w-9 h-9 rounded-full bg-teal-100 flex items-center justify-center font-bold text-teal-800 text-sm">
                                 {initiales}

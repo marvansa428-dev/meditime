@@ -5,7 +5,6 @@ import { ActivityIcon } from 'lucide-react';
 import Input from '@/components/ui/Input';
 import { createClient } from '@/lib/supabase/client';
 import { telephoneVersEmailTechnique } from '@/lib/supabase/authHelpers';
-import { useRouter } from 'next/navigation';
 
 export default function LoginPage() {
   const [activeTab, setActiveTab] = useState('connexion');
@@ -16,7 +15,6 @@ export default function LoginPage() {
   const [erreur, setErreur] = useState('');
   const [chargement, setChargement] = useState(false);
 
-  const router = useRouter();
   const supabase = createClient();
 
   const handleInscription = async (e) => {
@@ -46,7 +44,6 @@ export default function LoginPage() {
       return;
     }
 
-    // Création du profil lié à ce compte
     const { error: erreurProfil } = await supabase.from('profiles').insert({
       id: data.user.id,
       nom,
@@ -60,8 +57,7 @@ export default function LoginPage() {
       return;
     }
 
-    router.push('/dashboard');
-    router.refresh();
+    window.location.href = '/dashboard';
   };
 
   const handleConnexion = async (e) => {
@@ -82,8 +78,7 @@ export default function LoginPage() {
       return;
     }
 
-    router.push('/dashboard');
-    router.refresh();
+    window.location.href = '/dashboard';
   };
 
   return (

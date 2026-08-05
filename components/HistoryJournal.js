@@ -28,15 +28,6 @@ export default function HistoryJournal({ prises, profile }) {
                     </div>
 
                     <div className="flex items-center gap-6">
-                        <div className="relative w-64">
-                            <span className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
-                                <Search className="w-4 h-4" />
-                            </span>
-                            <input type="text" placeholder="Rechercher..." className="w-full pl-9 pr-4 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-teal-500" />
-                        </div>
-                        <button className="relative text-slate-500 hover:text-slate-700">
-                            <Bell className="w-6 h-6" />
-                        </button>
                         <div className="flex items-center gap-3 border-l border-slate-200 pl-6">
                             <div className="text-right">
                                 <div className="text-sm font-semibold text-slate-800 leading-none">

@@ -2,20 +2,18 @@
 
 import React from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { ActivityIcon, Home, LayoutDashboard, Pill, History, Settings, User, LogOut, FileText } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 export default function Sidebar() {
   const pathname = usePathname();
-  const router = useRouter();
   const supabase = createClient();
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
-    router.push("/login");
-    router.refresh();
-  };
+    window.location.href = "/login";
+};
 
   // Fonction utilitaire : applique le style actif si le lien correspond à la page actuelle
   const linkClass = (href, isSubLink = false) => {
@@ -40,7 +38,7 @@ export default function Sidebar() {
         </Link>
 
         <nav className="space-y-1">
-          <Link href="/Home" className={linkClass("/page.js")}>
+          <Link href="/" className={linkClass("/")}>
             <Home className="w-5 h-5" />
             Accueil
           </Link>
@@ -49,21 +47,16 @@ export default function Sidebar() {
             <LayoutDashboard className="w-5 h-5" />
             Tableau de bord
           </Link>
-
           <Link href="/medications" className={linkClass("/medications")}>
             <FileText className="w-5 h-5" />
             Liste de médicaments
           </Link>
 
-          <Link href="/add-medication" className={linkClass("/addmedication", true)}>
+          <Link href="/addmedication" className={linkClass("/addmedication", true)}>
             <span className={`w-1.5 h-1.5 rounded-full ${pathname === "/addmedication" ? 'bg-teal-500' : 'bg-transparent border border-slate-400'}`}></span>
             Ajouter un médicament
           </Link>
 
-          <Link href="/medications/edit" className={linkClass("/medications/edit/2", true)}>
-            <span className={`w-1.5 h-1.5 rounded-full ${pathname === "/medications/edit/2" ? 'bg-teal-500' : 'bg-transparent border border-slate-400'}`}></span>
-            Modifier un médicament
-          </Link>
 
           <Link href="/history" className={linkClass("/history")}>
             <History className="w-5 h-5" />
@@ -75,7 +68,7 @@ export default function Sidebar() {
             Paramètres
           </Link>
 
-          <Link href="/profile" className={linkClass("/profil")}>
+          <Link href="/profil" className={linkClass("/profil")}>
             <User className="w-5 h-5" />
             Profil
           </Link>
