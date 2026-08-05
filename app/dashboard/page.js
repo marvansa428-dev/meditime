@@ -9,9 +9,9 @@ export default async function DashboardPage() {
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) redirect('/login')
 
-  const { data: profile } = await supabase
+  const { data: profil } = await supabase
     .from('profiles')
-    .select('nom, prenom, contact_urgence_nom, contact_urgence_telephone')
+    .select('*')
     .eq('id', user.id)
     .single()
 
@@ -24,5 +24,5 @@ export default async function DashboardPage() {
     return <div className="p-6 text-red-600">Erreur lors du chargement des médicaments.</div>
   }
 
-  return <Dashboard medications={medications || []} profile={profile} />
+  return <Dashboard medications={medications || []} profile={profil} />
 }

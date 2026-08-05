@@ -50,10 +50,10 @@ export default function Sidebar() {
             Tableau de bord
           </Link>
 
-          <div className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium ${isMedicamentSection ? 'bg-teal-50 text-teal-700' : 'text-slate-600'}`}>
+          <Link href="/medications" className={linkClass("/medications")}>
             <FileText className="w-5 h-5" />
             Liste de médicaments
-          </div>
+          </Link>
 
           <Link href="/add-medication" className={linkClass("/addmedication", true)}>
             <span className={`w-1.5 h-1.5 rounded-full ${pathname === "/addmedication" ? 'bg-teal-500' : 'bg-transparent border border-slate-400'}`}></span>
