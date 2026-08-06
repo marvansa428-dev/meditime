@@ -166,7 +166,7 @@ export default function ProfilForm({ profile }) {
                                         type="text"
                                         value={adresse}
                                         onChange={(e) => setAdresse(e.target.value)}
-                                        placeholder="42 Rue de la Paix, 75002 Paris"
+                                        placeholder="Libreville, quartier"
                                         className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500"
                                     />
                                 </div>
