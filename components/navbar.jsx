@@ -13,21 +13,13 @@ export default function Navbar() {
         </div>
         <span className="font-bold text-xl text-teal-900">MediTime</span>
       </div>
-
-      {/* Navigation Centrale */}
-      <nav className="hidden md:flex items-center gap-9 text-sm font-medium text-gray-700">
-        
-        <Link href="#" className="text-teal-600 font-semibold">Fonctionnalités</Link>
-        <Link href="#" className="hover:text-gray-900">À propos</Link>
-        <Link href="#" className="hover:text-gray-900">Sécurité</Link>
-      </nav>
-
+    
       {/* Actions Droite */}
       <div className="flex items-center gap-4">
 
         <button
         onClick={()=>router.push('/login')}
-        className="text-sm font-medium text-gray-700 hover:text-gray-950">
+         className="px-5 py-2.5 rounded-full bg-teal-600 text-white text-sm font-medium hover:bg-teal-700 shadow-sm">
           Se connecter
           </button>
        <button
